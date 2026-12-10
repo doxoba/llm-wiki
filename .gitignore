@@ -1,0 +1,7 @@
+# Per-PC bookkeeping and logs: never synced
+state/
+logs/
+*.lock
+*.tmp
+rag/node_modules/
+rag/models/

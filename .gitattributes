@@ -1,0 +1,6 @@
+# Never convert line endings, whatever core.autocrlf is on each PC (prevents whole-file churn).
+* -text
+
+# Append-only / list files: when two PCs add lines at the same time, keep both sides.
+wiki/log.md merge=union
+wiki/index.md merge=union

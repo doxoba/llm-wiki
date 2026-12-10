@@ -1,0 +1,6 @@
+{
+  "name": "ai-wiki-rag",
+  "private": true,
+  "description": "Local embedding model runtime for ~/.agents/wiki-rag.mjs (similarity search). Installed per PC; not synced.",
+  "dependencies": { "@huggingface/transformers": "4.3.1" }
+}

@@ -1,0 +1,27 @@
+# Skills in ~/.agents/skills that should NOT be linked into Claude Code.
+# One name per line. These are Cursor's built-in skills (they rely on Cursor-only
+# tools, and some names such as loop/goal/review/statusline clash with Claude Code).
+automate
+autopilot
+canvas
+create-hook
+create-rule
+create-skill
+create-subagent
+goal
+loop
+migrate-to-skills
+new-repo
+onboard
+origin
+rename-chat
+review
+review-bugbot
+review-security
+sdk
+share
+shell
+split-to-prs
+statusline
+update-cli-config
+update-cursor-settings
