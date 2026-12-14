@@ -32,8 +32,10 @@ function Step($m) { Write-Host "==> $m" -ForegroundColor Cyan }
 
 # 0. prerequisites
 foreach ($c in 'git', 'gh', 'node', 'npm') { if (-not (Get-Command $c -ErrorAction SilentlyContinue)) { throw "$c is not installed" } }
-gh auth status *> $null; if ($LASTEXITCODE) { throw 'GitHub CLI is not logged in: run  gh auth login' }
-gh auth setup-git *> $null
+# PowerShell 5.1 turns a native command's stderr into a terminating error once it is redirected into
+# a PowerShell stream, so every gh probe below runs through cmd and only its exit code is read.
+cmd /c "gh auth status >nul 2>nul"; if ($LASTEXITCODE) { throw 'GitHub CLI is not logged in: run  gh auth login' }
+cmd /c "gh auth setup-git >nul 2>nul"
 $nodeMajor = [int]((node --version).TrimStart('v').Split('.')[0])
 if ($nodeMajor -lt 22) { Write-Warning "Node ${nodeMajor}: OpenCode/Copilot history needs Node 22.5+ (others still work)" }
 if (-not (Get-Command claude -ErrorAction SilentlyContinue)) { Write-Warning 'Claude Code not found: recording works, but LLM wiki updates run only on PCs with claude' }
@@ -46,7 +48,7 @@ if (Test-Path (Join-Path $hub '.git')) {
     Step "$hub is already a git repo: keeping it"
 } else {
     $staging = "$hub.new-$(Get-Date -Format yyyyMMdd-HHmmss)"
-    gh repo view $full *> $null
+    cmd /c "gh repo view $full >nul 2>nul"
     if ($LASTEXITCODE -eq 0) {
         Step "cloning your existing private repo $full"
         gh repo clone $full $staging
